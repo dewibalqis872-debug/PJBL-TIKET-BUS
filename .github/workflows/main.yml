@@ -1,0 +1,38 @@
+
+name: Build C++ EXE
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Compile Program Pemesanan Bus
+    runs-on: windows-latest
+
+    steps:
+      - name: Mengambil kode dari GitHub
+        uses: actions/checkout@v4
+
+      - name: Mengecek compiler
+        run: g++ --version
+
+      - name: Mengompilasi program C++
+        run: g++ -std=c++17 -Wall -O2 main.cpp -o pemesanan_bus.exe
+
+      - name: Mengecek hasil EXE
+        run: |
+          if (Test-Path pemesanan_bus.exe) {
+            Write-Host "File EXE berhasil dibuat!"
+          } else {
+            throw "File EXE gagal dibuat!"
+          }
+
+      - name: Mengunggah file EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: aplikasi-pemesanan-bus
+          path: pemesanan_bus.exe
+          if-no-files-found: error
+          
